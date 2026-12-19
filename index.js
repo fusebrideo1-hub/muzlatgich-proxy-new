@@ -11,10 +11,10 @@ export default {
     }
 
     const url = new URL(request.url);
-    const targetUrl = "https://groq.com" + url.pathname + url.search;
+    const targetUrl = "https://" + "api.groq.com" + url.pathname + url.search;
 
     const newHeaders = new Headers(request.headers);
-    newHeaders.set("Host", "https://groq.com");
+    newHeaders.set("Host", "api.groq.com");
     newHeaders.delete("cf-connecting-ip");
     newHeaders.delete("cf-ipcountry");
     newHeaders.delete("cf-ray");
