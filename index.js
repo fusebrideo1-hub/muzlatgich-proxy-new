@@ -1,5 +1,5 @@
 export default {
-  async fetch(request) {
+  async fetch(request, env) {
     const corsHeaders = {
       "Access-Control-Allow-Origin": "*",
       "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
@@ -13,24 +13,40 @@ export default {
     const url = new URL(request.url);
     const targetUrl = "https://groq.com" + url.pathname + url.search;
 
-    const cleanHeaders = new Headers();
-    cleanHeaders.set("Content-Type", request.headers.get("Content-Type") || "application/json");
-    if (request.headers.get("Authorization")) {
-      cleanHeaders.set("Authorization", request.headers.get("Authorization"));
-    }
-    cleanHeaders.set("User-Agent", "Mozilla/5.0 (Linux; Android 14) AppleWebKit/537.36");
+    const newHeaders = new Headers(request.headers);
+    newHeaders.set("Host", "https://groq.com");
+    newHeaders.delete("cf-connecting-ip");
+    newHeaders.delete("cf-ipcountry");
+    newHeaders.delete("cf-ray");
+    newHeaders.delete("cf-visitor");
+    newHeaders.delete("x-forwarded-for");
+    newHeaders.delete("origin");
+    newHeaders.delete("referer");
 
-    const response = await fetch(targetUrl, {
+    const modifiedRequest = new Request(targetUrl, {
       method: request.method,
-      headers: cleanHeaders,
-      body: request.method !== "GET" && request.method !== "HEAD" ? request.body : undefined,
+      headers: newHeaders,
+      body: request.method !== "GET" && request.method !== "HEAD" ? request.body : null,
+      redirect: "follow",
     });
 
-    const newResponse = new Response(response.body, response);
-    Object.entries(corsHeaders).forEach(([key, value]) => {
-      newResponse.headers.set(key, value);
-    });
+    try {
+      const response = await fetch(modifiedRequest);
+      const responseHeaders = new Headers(response.headers);
+      Object.entries(corsHeaders).forEach(([key, value]) => {
+        responseHeaders.set(key, value);
+      });
 
-    return newResponse;
+      return new Response(response.body, {
+        status: response.status,
+        statusText: response.statusText,
+        headers: responseHeaders,
+      });
+    } catch (err) {
+      return new Response(JSON.stringify({ error: err.message }), {
+        status: 500,
+        headers: { ...corsHeaders, "Content-Type": "application/json" },
+      });
+    }
   },
 };
