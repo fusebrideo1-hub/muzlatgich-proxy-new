@@ -1,6 +1,5 @@
-n```json
 {
-"name": "muzlatgich-proxy-new",
-"main": "index.js",
-"compatibility_date": "2026-12-01"
+  "name": "muzlatgich-proxy-new",
+  "main": "index.js",
+  "compatibility_date": "2026-12-01"
 }
