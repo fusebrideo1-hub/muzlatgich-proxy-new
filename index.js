@@ -29,13 +29,18 @@ export default {
       try {
         const text = await request.text();
         const json = JSON.parse(text);
-        if (json.max_tokens && json.max_tokens > 900) {
-          json.max_tokens = 900;
+
+        if (json.model === "llama-3.3-70b-versatile") {
+          json.model = "openai/gpt-oss-120b";
+          json.max_tokens = 1200;
+        } else {
+          json.max_tokens = 450;
         }
+
         if (Array.isArray(json.messages)) {
           json.messages.unshift({
             role: "system",
-            content: "IMPORTANT: Return ONLY 2 short recipes with max 3 short steps each so the complete valid JSON fits under 750 tokens. Never truncate JSON.",
+            content: "CRITICAL: Output ONLY valid compact JSON. Return at most 2 recipes with 3 very short steps each. Keep total response under 400 tokens. Never truncate JSON.",
           });
         }
         bodyToSend = JSON.stringify(json);
