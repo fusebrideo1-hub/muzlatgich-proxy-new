@@ -11,10 +11,10 @@ export default {
     }
 
     const url = new URL(request.url);
-    const targetUrl = "https://" + "api.groq.com" + url.pathname + url.search;
+    const targetUrl = "https://" + "https://groq.com" + url.pathname + url.search;
 
     const newHeaders = new Headers(request.headers);
-    newHeaders.set("Host", "api.groq.com");
+    newHeaders.set("Host", "https://groq.com");
     newHeaders.delete("cf-connecting-ip");
     newHeaders.delete("cf-ipcountry");
     newHeaders.delete("cf-ray");
@@ -30,6 +30,12 @@ export default {
         const json = JSON.parse(text);
         if (json.max_tokens && json.max_tokens > 900) {
           json.max_tokens = 900;
+        }
+        if (Array.isArray(json.messages)) {
+          json.messages.unshift({
+            role: "system",
+            content: "IMPORTANT: Return ONLY 2 short recipes with max 3 short steps each so the complete valid JSON fits under 750 tokens. Never truncate JSON.",
+          });
         }
         bodyToSend = JSON.stringify(json);
       } catch {
