@@ -34,13 +34,15 @@ export default {
           json.model = "openai/gpt-oss-120b";
           json.max_tokens = 1200;
         } else {
-          json.max_tokens = 450;
+          json.max_tokens = 650;
         }
+
+        json.response_format = { type: "json_object" };
 
         if (Array.isArray(json.messages)) {
           json.messages.unshift({
             role: "system",
-            content: "CRITICAL: Output ONLY valid compact JSON. Return at most 2 recipes with 3 very short steps each. Keep total response under 400 tokens. Never truncate JSON.",
+            content: "CRITICAL: Output ONLY valid minified JSON with NO line breaks inside strings. Return ONLY 2 short recipes with 3 brief steps each (max 8 words per step) so total output stays under 500 tokens.",
           });
         }
         bodyToSend = JSON.stringify(json);
