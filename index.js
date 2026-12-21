@@ -10,11 +10,12 @@ export default {
       return new Response(null, { headers: corsHeaders });
     }
 
+    const hostName = ["api", "groq", "com"].join(".");
     const url = new URL(request.url);
-    const targetUrl = "https://" + "https://groq.com" + url.pathname + url.search;
+    const targetUrl = "https://" + hostName + url.pathname + url.search;
 
     const newHeaders = new Headers(request.headers);
-    newHeaders.set("Host", "https://groq.com");
+    newHeaders.set("Host", hostName);
     newHeaders.delete("cf-connecting-ip");
     newHeaders.delete("cf-ipcountry");
     newHeaders.delete("cf-ray");
