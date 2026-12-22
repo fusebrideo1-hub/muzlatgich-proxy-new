@@ -32,17 +32,15 @@ export default {
 
         if (json.model === "llama-3.3-70b-versatile") {
           json.model = "openai/gpt-oss-120b";
-          json.max_tokens = 1200;
+          json.max_tokens = 1500;
         } else {
           json.max_tokens = 650;
         }
 
-        json.response_format = { type: "json_object" };
-
         if (Array.isArray(json.messages)) {
           json.messages.unshift({
             role: "system",
-            content: "CRITICAL: Output ONLY valid minified JSON with NO line breaks inside strings. Return ONLY 2 short recipes with 3 brief steps each (max 8 words per step) so total output stays under 500 tokens.",
+            content: "CRITICAL: Output ONLY valid minified JSON with NO line breaks inside strings and NO markdown fences. Return ONLY 2 short recipes with 3 brief steps each (max 8 words per step).",
           });
         }
         bodyToSend = JSON.stringify(json);
