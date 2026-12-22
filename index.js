@@ -31,16 +31,16 @@ export default {
         const json = JSON.parse(text);
 
         if (json.model === "llama-3.3-70b-versatile") {
-          json.model = "openai/gpt-oss-120b";
-          json.max_tokens = 1500;
+          json.model = "llama-3.1-8b-instant";
+          json.max_tokens = 1200;
         } else {
-          json.max_tokens = 650;
+          json.max_tokens = 430;
         }
 
         if (Array.isArray(json.messages)) {
           json.messages.unshift({
             role: "system",
-            content: "CRITICAL: Output ONLY valid minified JSON with NO line breaks inside strings and NO markdown fences. Return ONLY 2 short recipes with 3 brief steps each (max 8 words per step).",
+            content: "CRITICAL: Output ONLY valid minified JSON with NO line breaks inside strings and NO markdown fences. Return ONLY 2 short recipes with 3 brief steps each (max 7 words per step).",
           });
         }
         bodyToSend = JSON.stringify(json);
