@@ -93,8 +93,9 @@ export default {
         const json = JSON.parse(text);
 
         if (json.model === "llama-3.3-70b-versatile") {
-          json.model = "meta-llama/llama-4-scout-17b-16e-instruct";
-          json.max_tokens = 1200;
+          json.model = "openai/gpt-oss-20b";
+          json.max_tokens = 2500;
+          json.reasoning_effort = "low";
         } else {
           json.max_tokens = 450;
         }
