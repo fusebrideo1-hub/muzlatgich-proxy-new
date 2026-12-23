@@ -93,7 +93,7 @@ export default {
         const json = JSON.parse(text);
 
         if (json.model === "llama-3.3-70b-versatile") {
-          json.model = "llama-3.1-8b-instant";
+          json.model = "meta-llama/llama-4-scout-17b-16e-instruct";
           json.max_tokens = 1200;
         } else {
           json.max_tokens = 450;
